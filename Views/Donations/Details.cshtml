@@ -1,0 +1,13 @@
+@model DetailsPageViewModel
+@{
+    ViewData["Title"] = "Donation Details";
+}
+
+<partial name="_PageHeader" model="Model.Header" />
+<partial name="_SummaryCards" model="Model.SummaryCards" />
+<section class="stacked-content">
+    @foreach (var section in Model.Sections)
+    {
+        <partial name="_DetailsSection" model="section" />
+    }
+</section>

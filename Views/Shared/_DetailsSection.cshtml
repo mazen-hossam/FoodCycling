@@ -1,0 +1,23 @@
+@model DetailSectionViewModel
+
+<section class="content-card">
+    <div class="section-heading-row">
+        <div>
+            <h3>@Model.Title</h3>
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <p>@Model.Description</p>
+            }
+        </div>
+    </div>
+
+    <div class="details-grid">
+        @foreach (var item in Model.Items)
+        {
+            <article class="detail-item">
+                <span>@item.Label</span>
+                <strong>@item.Value</strong>
+            </article>
+        }
+    </div>
+</section>

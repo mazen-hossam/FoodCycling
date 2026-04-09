@@ -1,0 +1,19 @@
+@model FormPageViewModel
+@{
+    ViewData["Title"] = Model.Header.Title;
+}
+
+<partial name="_PageHeader" model="Model.Header" />
+<form class="stacked-content" method="post">
+    @foreach (var section in Model.Sections)
+    {
+        <partial name="_FormSection" model="section" />
+    }
+
+    <section class="content-card form-actions-card">
+        <div class="page-header-actions">
+            <a class="btn btn-outline-primary" href="@Model.CancelUrl">Cancel</a>
+            <button class="btn btn-primary" type="submit">@Model.SubmitText</button>
+        </div>
+    </section>
+</form>

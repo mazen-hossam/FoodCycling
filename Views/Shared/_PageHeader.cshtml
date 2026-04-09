@@ -1,0 +1,19 @@
+@model PageHeaderViewModel
+
+<section class="page-header-card">
+    <div>
+        <span class="section-eyebrow">@Model.Eyebrow</span>
+        <h2 class="page-title">@Model.Title</h2>
+        <p class="page-description">@Model.Description</p>
+    </div>
+    <div class="page-header-actions">
+        @if (!string.IsNullOrWhiteSpace(Model.SecondaryActionText) && !string.IsNullOrWhiteSpace(Model.SecondaryActionUrl))
+        {
+            <a class="btn btn-outline-primary" href="@Model.SecondaryActionUrl">@Model.SecondaryActionText</a>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.PrimaryActionText) && !string.IsNullOrWhiteSpace(Model.PrimaryActionUrl))
+        {
+            <a class="btn btn-primary" href="@Model.PrimaryActionUrl">@Model.PrimaryActionText</a>
+        }
+    </div>
+</section>

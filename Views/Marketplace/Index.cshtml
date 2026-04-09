@@ -1,0 +1,30 @@
+@model PublicHomeViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Food Offers";
+}
+
+<section class="public-hero">
+    <div class="public-hero__content">
+        <span class="section-eyebrow">@Model.Hero.Eyebrow</span>
+        <h1>@Model.Hero.Title</h1>
+        <p>@Model.Hero.Description</p>
+        <div class="page-header-actions">
+            <a class="btn btn-primary" href="@Model.Hero.PrimaryActionUrl">@Model.Hero.PrimaryActionText</a>
+            <a class="btn btn-outline-primary" href="@Model.Hero.SecondaryActionUrl">@Model.Hero.SecondaryActionText</a>
+        </div>
+    </div>
+</section>
+
+<partial name="_SummaryCards" model="Model.SummaryCards" />
+
+<section class="stacked-content">
+    <div class="section-heading-row">
+        <div>
+            <span class="section-eyebrow">Featured offers</span>
+            <h2 class="page-title">What the normal user sees first</h2>
+        </div>
+    </div>
+    <partial name="_OfferCards" model="Model.FeaturedOffers" />
+    <partial name="_FeatureCards" model="Model.Features" />
+</section>

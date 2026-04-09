@@ -1,0 +1,12 @@
+@model IEnumerable<SummaryCardViewModel>
+
+<section class="summary-grid">
+    @foreach (var card in Model)
+    {
+        <article class="summary-card">
+            <span class="summary-card__title">@card.Title</span>
+            <strong class="summary-card__value">@card.Value</strong>
+            <p class="summary-card__caption">@card.Caption</p>
+        </article>
+    }
+</section>

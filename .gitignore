@@ -1,0 +1,21 @@
+# Visual Studio / .NET Temporary Files
+
+# The VS User Cache Folder (to fix Permission denied error)
+.vs/
+
+# Binaries and object files
+[Bb]in/
+[Oo]bj/
+
+# User settings and temporary files
+*.suo
+*.user
+*.bak
+*.log
+
+# Packages and package cache
+*.nupkg
+packages/
+
+# Test results
+TestResults/

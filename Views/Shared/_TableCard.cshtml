@@ -1,0 +1,50 @@
+@model TableViewModel
+
+<section class="content-card">
+    <div class="table-responsive">
+        @if (Model.Rows.Any())
+        {
+            <table class="table app-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        @foreach (var column in Model.Columns)
+                        {
+                            <th>@column</th>
+                        }
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr>
+                            @foreach (var cell in row.Cells)
+                            {
+                                <td>@cell</td>
+                            }
+                            <td>
+                                @if (row.Status is not null)
+                                {
+                                    <partial name="_StatusBadge" model="row.Status" />
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="table-actions">
+                                    @foreach (var action in row.Actions)
+                                    {
+                                        <a class="btn btn-sm @(action.Style == "primary" ? "btn-primary" : "btn-outline-primary")" href="@action.Url">@action.Text</a>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <partial name="_EmptyState" model="Model.EmptyState" />
+        }
+    </div>
+</section>

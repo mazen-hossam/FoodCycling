@@ -1,0 +1,86 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var navigation = new List<NavigationItemViewModel>
+    {
+        new() { Text = "Dashboard", Controller = "Home", Action = "Index", Icon = "DB" },
+        new() { Text = "Users", Controller = "Users", Action = "Index", Icon = "US" },
+        new() { Text = "Restaurants", Controller = "Restaurants", Action = "Index", Icon = "RS" },
+        new() { Text = "Meals", Controller = "Meals", Action = "Index", Icon = "ML" },
+        new() { Text = "Offers", Controller = "Offers", Action = "Index", Icon = "OF" },
+        new() { Text = "Orders", Controller = "Orders", Action = "Index", Icon = "OR" },
+        new() { Text = "Donations", Controller = "Donations", Action = "Index", Icon = "DN" },
+        new() { Text = "Charities", Controller = "Charities", Action = "Index", Icon = "CH" },
+        new() { Text = "Recycling", Controller = "Recycling", Action = "Requests", Icon = "RC" }
+    };
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Food Cycling management workspace for restaurants, meals, offers, orders, donations, charities, and recycling requests." />
+    <title>@ViewData["Title"] - Food Cycling</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Food_Cycling.styles.css" asp-append-version="true" />
+</head>
+<body class="management-shell">
+    <div class="app-frame">
+        <aside class="app-sidebar">
+            <a class="brand-block" asp-controller="Home" asp-action="Index">
+                <span class="brand-icon">FC</span>
+                <span>
+                    <strong>Food Cycling</strong>
+                    <small>Food Surplus Platform</small>
+                </span>
+            </a>
+
+            <nav class="sidebar-nav" aria-label="Primary">
+                @foreach (var item in navigation)
+                {
+                    var isActive = string.Equals(currentController, item.Controller, StringComparison.OrdinalIgnoreCase);
+                    <a class="sidebar-link @(isActive ? "is-active" : string.Empty)" asp-controller="@item.Controller" asp-action="@item.Action">
+                        <span class="sidebar-link__icon">@item.Icon</span>
+                        <span>@item.Text</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="sidebar-card">
+                <span class="sidebar-card__eyebrow">Architecture Focus</span>
+                <strong>UI and structure only</strong>
+                <p>Controllers, entities, configuration, and multi-page Razor shells are in place without business processing.</p>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="topbar">
+                <div>
+                    <p class="topbar__eyebrow">Management workspace</p>
+                    <h1 class="topbar__title">@ViewData["Title"]</h1>
+                </div>
+                <div class="topbar__actions">
+                    <a class="btn btn-outline-primary" asp-controller="Marketplace" asp-action="Index">Public Demo</a>
+                    <a class="btn btn-outline-primary" asp-controller="Restaurants" asp-action="Create">Add Restaurant</a>
+                    <a class="btn btn-primary" asp-controller="Orders" asp-action="Index">View Orders</a>
+                </div>
+            </header>
+
+            <main class="page-shell">
+                @RenderBody()
+            </main>
+
+            <footer class="app-footer">
+                <span>Food Cycling professional MVC structure and UI shell.</span>
+                <span>&copy; @DateTime.UtcNow.Year Food Cycling</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

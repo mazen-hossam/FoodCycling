@@ -1,0 +1,31 @@
+@model AuthPageViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Login";
+}
+
+<section class="auth-shell">
+    <div class="auth-grid">
+        <article class="auth-panel auth-panel--accent">
+            <span class="section-eyebrow">Access Portal</span>
+            <h1>@Model.Title</h1>
+            <p>@Model.Subtitle</p>
+            <partial name="_FeatureCards" model="Model.Benefits" />
+        </article>
+
+        <article class="auth-panel">
+            <h2>Sign in</h2>
+            <form class="stacked-content" method="post">
+                @foreach (var field in Model.Fields)
+                {
+                    <div>
+                        <label class="form-label" for="@field.Name">@field.Label</label>
+                        <input id="@field.Name" name="@field.Name" type="@field.Type" class="form-control" placeholder="@field.Placeholder" value="@field.Value" />
+                    </div>
+                }
+                <button class="btn btn-primary" type="submit">@Model.SubmitText</button>
+                <p class="page-description mb-0">No authentication logic is connected. This page is for UI preview only.</p>
+            </form>
+        </article>
+    </div>
+</section>

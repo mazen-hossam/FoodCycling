@@ -1,0 +1,15 @@
+@model UserOrdersPageViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "My Orders";
+}
+
+<partial name="_PageHeader" model="Model.Header" />
+<partial name="_SummaryCards" model="Model.SummaryCards" />
+
+<section class="stacked-content">
+    @foreach (var section in Model.OrderCards)
+    {
+        <partial name="_DetailsSection" model="section" />
+    }
+</section>

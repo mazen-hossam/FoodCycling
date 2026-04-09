@@ -1,0 +1,18 @@
+@model ListPageViewModel
+@{
+    ViewData["Title"] = "Recycling Requests";
+}
+
+<partial name="_PageHeader" model="Model.Header" />
+<partial name="_SummaryCards" model="Model.SummaryCards" />
+<div class="split-grid">
+    <partial name="_TableCard" model="Model.Table" />
+    <section class="content-card">
+        <h3>Related navigation</h3>
+        <p>Recycling requests and recycling companies are intentionally separated into different pages.</p>
+        <div class="page-header-actions">
+            <a class="btn btn-outline-primary" asp-controller="Recycling" asp-action="Companies">Open Companies</a>
+            <a class="btn btn-primary" asp-controller="Recycling" asp-action="CreateRequest">Create Request</a>
+        </div>
+    </section>
+</div>

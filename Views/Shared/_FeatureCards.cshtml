@@ -1,0 +1,16 @@
+@model IEnumerable<FeatureCardViewModel>
+
+<section class="feature-grid">
+    @foreach (var feature in Model)
+    {
+        <article class="content-card">
+            <span class="section-eyebrow">@feature.Meta</span>
+            <h3>@feature.Title</h3>
+            <p>@feature.Description</p>
+            @if (!string.IsNullOrWhiteSpace(feature.Url) && !string.IsNullOrWhiteSpace(feature.ActionText))
+            {
+                <a class="btn btn-outline-primary" href="@feature.Url">@feature.ActionText</a>
+            }
+        </article>
+    }
+</section>

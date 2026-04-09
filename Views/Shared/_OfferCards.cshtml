@@ -1,0 +1,39 @@
+@model IEnumerable<OfferCardViewModel>
+
+<section class="offer-grid">
+    @foreach (var offer in Model)
+    {
+        <article class="offer-card">
+            <div class="offer-card__header">
+                <div>
+                    <span class="section-eyebrow">@offer.Restaurant</span>
+                    <h3>@offer.Title</h3>
+                </div>
+                <partial name="_StatusBadge" model='new StatusBadgeViewModel { Text = offer.StatusText, Tone = offer.StatusTone }' />
+            </div>
+
+            <p class="page-description">@offer.Description</p>
+
+            <div class="offer-card__prices">
+                <div class="detail-item">
+                    <span>Original</span>
+                    <strong>@offer.OriginalPrice</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Now</span>
+                    <strong>@offer.DiscountedPrice</strong>
+                </div>
+            </div>
+
+            <div class="offer-card__meta">
+                <span>@offer.Availability</span>
+                <span>@offer.DeliveryMode</span>
+            </div>
+
+            <div class="page-header-actions">
+                <a class="btn btn-outline-primary" asp-controller="Marketplace" asp-action="OfferDetails" asp-route-id="@offer.Id">View Details</a>
+                <a class="btn btn-primary" href="#">Order Now</a>
+            </div>
+        </article>
+    }
+</section>

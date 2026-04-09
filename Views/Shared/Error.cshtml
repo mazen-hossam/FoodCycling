@@ -1,0 +1,18 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<section class="content-card">
+    <span class="section-eyebrow">Application Error</span>
+    <h2 class="page-title">Something interrupted the request.</h2>
+    <p class="page-description">The shared error page remains available, but detailed exception handling logic is intentionally outside this refactor scope.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <div class="detail-item mt-3">
+            <span>Request ID</span>
+            <strong>@Model.RequestId</strong>
+        </div>
+    }
+</section>

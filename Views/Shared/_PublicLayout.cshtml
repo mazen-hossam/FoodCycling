@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Food Cycling</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="public-shell">
+    <header class="public-header">
+        <div class="public-header__inner">
+            <a class="brand-block brand-block--light" asp-controller="Marketplace" asp-action="Index">
+                <span class="brand-icon">FC</span>
+                <span>
+                    <strong>Food Cycling</strong>
+                    <small>Customer Experience Demo</small>
+                </span>
+            </a>
+
+            <nav class="public-nav">
+                <a asp-controller="Marketplace" asp-action="Index">Home</a>
+                <a asp-controller="Marketplace" asp-action="Offers">Offers</a>
+                <a asp-controller="Marketplace" asp-action="MyOrders">My Orders</a>
+                <a asp-controller="Home" asp-action="Index">Management</a>
+            </nav>
+
+            <div class="public-actions">
+                <a class="btn btn-outline-primary" asp-controller="Account" asp-action="Login">Login</a>
+                <a class="btn btn-primary" asp-controller="Account" asp-action="Register">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="public-main">
+        @RenderBody()
+    </main>
+
+    <footer class="public-footer">
+        <div class="public-footer__inner">
+            <span>Customer-facing UI demo only.</span>
+            <span>&copy; @DateTime.UtcNow.Year Food Cycling</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
